@@ -7,7 +7,7 @@ Firmware to use a Sonoff Touch device as a wall switch with integrated relay, MQ
 ## General
 
 Features:
-* Supports OTA update
+* Supports OTA update (from Arduino IDE)
 * Includes WiFiManager for easy configuration and WiFi configuration.
 * Communicates via MQTT.
 * Senses long and short touches, used for single and group actions.

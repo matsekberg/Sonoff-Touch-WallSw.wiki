@@ -1,22 +1,56 @@
 # Welcome to the Sonoff-Touch-WallSw wiki!
 
-WORK IN PROGRESS
+Firmware to use a Sonoff Touch device as a wall switch with integrated relay, MQTT and WiFi capabilities.
+
+!!! WORK IN PROGRESS !!!
+
+## General
+
+Features:
+* Supports OTA update
+* Includes WiFiManager for easy configuration and WiFi configuration.
+* Communicates via MQTT.
+* Senses long and short touches, used for single and group actions.
+
+Runs on this harware:
+http://sonoff.itead.cc/en/products/residential/sonoff-touch
+
+Based on this work:
+https://github.com/davidmpye/Sonoff-Touch-MQTT
+
+## Flashing
+
+Flashed in Arduino IDE with these parameters:
+* Board:       Generic ESP8285 Module
+* Flash size:  4M (1M SPIFFS)
 
 ## Configuration
-When the Sonoff-Touch-WallSw is initially started and connected to at the accesspoint "Sonoff-Touch-WallSw" there are a few parameters that can be configured:
+Configuration of the firmware is done by a WiFiManager. The device acts as an accesspoint named "Sonoff-Touch-WallSw". Connect to it with a smartphone using password "wificonfig" will start a captive web portal where the configuration can be set.
 
-* SSID
-* Password
-* Unit Id
-* Group Id
+There are two ways to set the device in configuration mode:
+* When the device is initially flashed
+* If the touch sensor of the device has been touched for more than 15 seconds and the released
+
+These are the parameters that can be configured:
+
+* SSID - the SSID to connect to
+* Password - Password to use for connection
+* Unit Id - Unique identifier of the device
+* Group Id - An optional group id to combine devices with the same group id
+
+## Operation
+
+When the touch sensor is touched the internal relay is toggled and some MQTT messages are sent, one for the touch event and one for the status change of the relay.  
+With MQTT messages it is also possible to set or change the status of the relay.  
+And by using logic in for example node-red, magical things can be accomplished such as maneuvering groups of lights and many switches work together for example in a corridor with a switch in each end.
 
 ## MQTT
-The firmware handles two "objects" in the sonoff device; relay and switch.
+The firmware handles two "objects" in the sonoff device; relay and switch.  
 The relay is obviously the internal relay turning on lights or whatever.
 The switch is the touch interface.
 
 ### Subscribed topics
-#### event/{unitid}/relay
+#### action/{unitid}/relay
 Enables MQTT messages to turn on, turn off, toggle or query status of the relay.
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 

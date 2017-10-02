@@ -63,7 +63,7 @@ Enables MQTT messages to turn on, turn off, toggle or query status of the relay.
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 
 #### action/{groupid}/relay
-Enables MQTT messages to turn on, turn off, toggle or query status of other devices with the same groupid.
+Enables MQTT messages to turn on, turn off, toggle or query status of the relay, uses groupid.  
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 
 ### Published topics

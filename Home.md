@@ -38,6 +38,10 @@ These are the parameters that can be configured:
 
 * SSID - the SSID to connect to
 * Password - Password to use for connection
+* MQTT server URL
+* MQTT server port
+* MQTT server user
+* MQTT server password
 * Unit Id - Unique identifier of the device
 * Group Id - An optional group id to combine devices with the same group id
 

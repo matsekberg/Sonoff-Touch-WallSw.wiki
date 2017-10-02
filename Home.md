@@ -24,6 +24,9 @@ Flashed in Arduino IDE with these parameters:
 * Board:       Generic ESP8285 Module
 * Flash size:  4M (1M SPIFFS)
 
+If flashing OTA, select the port corresponding to the device you want to flash. When uploading enter the password "UPDATE_PW" when requested to.  
+If there are errors during the upload, try to enter a wrong password, then the correct one.
+
 ## Configuration
 Configuration of the firmware is done by a WiFiManager. The device acts as an accesspoint named "Sonoff-Touch-WallSw". Connect to it with a smartphone using password "wificonfig" will start a captive web portal where the configuration can be set.
 

@@ -57,23 +57,29 @@ The relay is obviously the internal relay turning on lights or whatever.
 The switch is the touch interface.
 
 ### Subscribed topics
+
 #### action/{unitid}/relay
 Enables MQTT messages to turn on, turn off, toggle or query status of the relay.
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 
+#### action/{groupid}/relay
+Enables MQTT messages to turn on, turn off, toggle or query status of other devices with the same groupid.
+Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
+
 ### Published topics
+
 #### event/{unitid}/switch
-A message is sent when the sonoff device is touched between 0.1 and 1 second.
-0 if the relay was ON.
-1 if the relay was OFF.
+A message is sent when the sonoff device is touched between 0.1 and 1 second.  
+0 if the relay was ON.  
+1 if the relay was OFF.  
 
 #### event/{groupid}/switch
-A message is sent when the sonoff device is touched longer than 1 second.
-0 if the relay was ON.
-1 if the relay was OFF.
-A status message (below) is also sent if the relay changed state.
+A message is sent when the sonoff device is touched longer than 1 second.  
+0 if the relay was ON.  
+1 if the relay was OFF.  
+A status message (below) is also sent if the relay changed state.  
 
 #### status/{unitid}/relay
-A message that is sent whenever the relay changes state.
-0 when the relay turns off.
-1 when the relay turns on.
+A message that is sent whenever the relay changes state.  
+0 when the relay turns off.  
+1 when the relay turns on.  

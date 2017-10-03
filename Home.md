@@ -58,6 +58,9 @@ The switch is the touch interface.
 
 ### Subscribed topics
 
+#### ping/nodes
+When  a message is received on this topic a pong-message will be on the pong topic, see published topics below.
+
 #### action/{unitid}/relay
 Enables MQTT messages to turn on, turn off, toggle or query status of the relay.
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
@@ -67,6 +70,13 @@ Enables MQTT messages to turn on, turn off, toggle or query status of the relay,
 Acceptable payloads are: 0, off, 1, on, X, toggle, S, and status.
 
 ### Published topics
+
+#### pong/{unitid}/status
+When the device connects to the MQTT broker a message "connected" will be published on this topic.
+
+#### pong/{unitid}/meta
+A message containing metadata of the device is published on this topic when a ping-topic message has been received.  
+Currently:     {"cfg_version":"004WASW","mqtt_server":"10.0.1.50","mqtt_port":"1883","unit_id":"thsw1","group_id":"thswgrp1","local_ip":"10.0.1.29","rssi":-59,"chip_id":"3ba253","uptime":15}
 
 #### event/{unitid}/switch
 A message is sent when the sonoff device is touched between 0.1 and 1 second.  

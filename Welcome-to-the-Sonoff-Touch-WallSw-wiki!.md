@@ -1,5 +1,3 @@
-# Welcome to the Sonoff-Touch-WallSw wiki!
-
 Firmware to use a Sonoff Touch device as a wall switch with integrated relay, MQTT and WiFi capabilities.
 
 !!! WORK IN PROGRESS !!!
